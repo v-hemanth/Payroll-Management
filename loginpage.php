@@ -18,8 +18,10 @@ require('configall.php');
 if(isset($_POST['username']) and isset($_POST['password'])){
 $username=$_POST['username'];
 $password=$_POST['password'];
-$query="SELECT * FROM admin WHERE username='$username' and password='$password'";
-$result=mysqli_query($connection,$query) or die(mysqli_error($connection));
+$stmt=mysqli_prepare($connection,"SELECT * FROM admin WHERE username=? and password=?") or die(mysqli_error($connection));
+mysqli_stmt_bind_param($stmt,"ss",$username,$password);
+mysqli_stmt_execute($stmt);
+$result=mysqli_stmt_get_result($stmt);
 $count=mysqli_num_rows($result);
 if($count==1)
 {
